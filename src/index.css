@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', 'Impact', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Avenir Next', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #060913;
+    font-family: var(--font-body);
+    color: #f1f5f9;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Tactical UI button hover/active scale-up and glow */
+.btn-tactical,
+.btn-tactical-primary,
+.btn-tactical-amber,
+.btn-tactical-rose,
+.btn-tactical-card,
+.btn-tactical-touch {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  will-change: transform;
+}
+
+.btn-tactical:not(:disabled):hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.24);
+}
+.btn-tactical:not(:disabled):active {
+  transform: scale(1.01);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.42);
+}
+
+.btn-tactical-primary:not(:disabled):hover {
+  transform: scale(1.035);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.55);
+}
+.btn-tactical-primary:not(:disabled):active {
+  transform: scale(1.01);
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.7);
+}
+
+.btn-tactical-amber:not(:disabled):hover {
+  transform: scale(1.035);
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.48);
+}
+.btn-tactical-amber:not(:disabled):active {
+  transform: scale(1.01);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+}
+
+.btn-tactical-rose:not(:disabled):hover {
+  transform: scale(1.035);
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.42);
+}
+.btn-tactical-rose:not(:disabled):active {
+  transform: scale(1.01);
+  box-shadow: 0 0 26px rgba(244, 63, 94, 0.6);
+}
+
+.btn-tactical-card:hover {
+  transform: scale(1.015);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.2);
+}
+.btn-tactical-card:active {
+  transform: scale(1.005);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.32);
+}
+
+.btn-tactical-touch:not(:disabled):hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+}
+.btn-tactical-touch:not(:disabled):active {
+  transform: scale(1.05);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.52);
+}
+
+.btn-tactical:focus-visible,
+.btn-tactical-primary:focus-visible,
+.btn-tactical-amber:focus-visible,
+.btn-tactical-rose:focus-visible,
+.btn-tactical-card:focus-visible,
+.btn-tactical-touch:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-tactical,
+  .btn-tactical-primary,
+  .btn-tactical-amber,
+  .btn-tactical-rose,
+  .btn-tactical-card,
+  .btn-tactical-touch {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .btn-tactical:hover,
+  .btn-tactical:active,
+  .btn-tactical-primary:hover,
+  .btn-tactical-primary:active,
+  .btn-tactical-amber:hover,
+  .btn-tactical-amber:active,
+  .btn-tactical-rose:hover,
+  .btn-tactical-rose:active,
+  .btn-tactical-card:hover,
+  .btn-tactical-card:active,
+  .btn-tactical-touch:hover,
+  .btn-tactical-touch:active {
+    transform: none;
+  }
+}
+
+/* Subtle scrollbar for menus on smaller screens */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
